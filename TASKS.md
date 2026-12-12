@@ -7,7 +7,7 @@
 - [x] 5. Implement design tokens, shared controls, contexts, navigation and route boundaries.
 - [x] 6. Connect hero, search, filters, results, detail links and home collections.
 - [x] 7. Build gallery, enquiries and three-way comparison.
-- [ ] 8. Merge guest lists, validate checkout, reserve atomically and support cancellation.
+- [x] 8. Merge guest lists, validate checkout, reserve atomically and support cancellation.
 - [ ] 9. Add profile, drafts, uploads, previews, editing and seller status.
 - [ ] 10. Deliver moderation, users, orders and analytics.
 - [ ] 11. Review animations, saved theme and translations.
