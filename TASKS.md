@@ -5,7 +5,7 @@
 - [x] 3. Create relational schema, migrations, seed, catalogue query and pagination.
 - [x] 4. Add validation, sessions, CSRF, profile, password rotation, role checks.
 - [x] 5. Implement design tokens, shared controls, contexts, navigation and route boundaries.
-- [ ] 6. Connect hero, search, filters, results, detail links and home collections.
+- [x] 6. Connect hero, search, filters, results, detail links and home collections.
 - [ ] 7. Build gallery, enquiries and three-way comparison.
 - [ ] 8. Merge guest lists, validate checkout, reserve atomically and support cancellation.
 - [ ] 9. Add profile, drafts, uploads, previews, editing and seller status.
