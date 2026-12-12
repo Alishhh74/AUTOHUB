@@ -3,7 +3,7 @@
 - [x] 1. Map F1–F12 to React, one origin REST, Prisma SQLite, separate test databases and English evidence.
 - [x] 2. Create repository, dependency lock, build and start scripts.
 - [x] 3. Create relational schema, migrations, seed, catalogue query and pagination.
-- [ ] 4. Add validation, sessions, CSRF, profile, password rotation, role checks.
+- [x] 4. Add validation, sessions, CSRF, profile, password rotation, role checks.
 - [ ] 5. Implement design tokens, shared controls, contexts, navigation and route boundaries.
 - [ ] 6. Connect hero, search, filters, results, detail links and home collections.
 - [ ] 7. Build gallery, enquiries and three-way comparison.
