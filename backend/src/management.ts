@@ -178,7 +178,7 @@ management.get('/admin/statistics', admin, async (_, res) => {
     db.listing.count({ where: { status: 'PENDING' } }),
     db.order.aggregate({ where: { status: 'COMPLETED' }, _count: true, _sum: { total: true } }),
     db.order.findMany({ take: 5, orderBy: { updatedAt: 'desc' } }),
-    db.vehicle.groupBy({ by: ['brand'], _count: true }),
+    db.vehicle.groupBy({ by: ['brand'], orderBy: {brand:'asc'}, _count: true }),
     db.feedback.findMany({ take: 10, orderBy: { createdAt: 'desc' } }),
     db.testDriveRequest.findMany({ take: 10, orderBy: { createdAt: 'desc' } }),
     db.newsletterSubscription.count(),
@@ -200,3 +200,4 @@ management.get('/admin/statistics', admin, async (_, res) => {
     requests,
   })
 })
+
