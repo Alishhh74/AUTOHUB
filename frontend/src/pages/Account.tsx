@@ -33,9 +33,10 @@ function History({listings}:{listings:boolean}){
 const state=useFetch(listings?'/listings':'/orders')
 return <Load state={state}>{data=>listings?<Inventory data={data} reload={state.retry}/>:<Orders data={data} reload={state.retry}/>}</Load>}
 export default function Account(){
-const loc=useLocation(),{t,lang,setLang}=useLang(),{theme,setTheme}=useTheme(),{user,setUser}=useAuth(),go=useNavigate(),task=useTask()
+const loc=useLocation(),{t,lang,setLang}=useLang(),{theme,setTheme}=useTheme(),{user}=useAuth(),task=useTask()
 const page=loc.pathname.split('/').pop()!
 if(page==='login'||page==='register')return <div className="narrow"><Identity mode={page}/></div>
-return <div className="stack"><div className="between"><h1>{t('profile')}</h1><button className="btn outline" onClick={()=>task.run(async()=>{await api('/auth/logout','POST');setUser(null);go('/')})}>{t('logout')}</button></div><Notice task={task}/>
+return <div className="stack"><div className="between"><h1>{t('profile')}</h1><button className="btn outline" onClick={()=>task.run(async()=>{await api('/auth/logout','POST');window.location.replace('/')})}>{t('logout')}</button></div><Notice task={task}/>
 <nav className="tabs">{['profile','profile/orders','profile/listings','favorites','compare','sell',...(user?.role==='ADMIN'?['admin']:[])].map(p=><NavLink end key={p} to={'/'+p}>{t(p.split('/').pop()!)}</NavLink>)}</nav>
 {page==='profile'?<div className="two"><Identity mode="profile"/><div className="stack"><Identity mode="change"/><div className="panel pad two"><Field label="theme" value={theme} choices={['dark','light']} onValue={s=>s&&setTheme(s)}/><Field label="lang" value={lang} choices={['ru','en','kk']} onValue={s=>s&&setLang(s)}/></div></div></div>:<History listings={page==='listings'}/>}</div>}
+

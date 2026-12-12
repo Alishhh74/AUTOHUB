@@ -8,7 +8,7 @@ import {Grid} from '../components/Vehicles'
 import {Check,Empty,Pic,Load,Modal} from '../components/UI'
 import {specs} from './Details'
 function Replace({c}:{c:Car}){
-const {compare}=useLists(),{t}=useLang(),cars=useFetch<{items:Car[]}>('/cars?limit=60')
+const {compare}=useLists(),cars=useFetch<{items:Car[]}>('/cars?limit=60')
 return <Load state={cars}>{data=><div className="stack">{data.items.filter(i=>!compare.items.some(a=>a.id===i.id)).map(i=><button className="row" key={i.id} onClick={async()=>{await compare.toggle(c);await compare.toggle(i)}}><Pic width={72} src={i.images[0].url}/>{i.brand} {i.model} · {i.year} · {money(i.price)}</button>)}</div>}</Load>
 }
 function Comparison({items}:{items:Car[]}){
@@ -21,3 +21,4 @@ export default function Lists(){
 const {t}=useLang(),kind=useLocation().pathname.slice(1) as Bucket,{items}=useLists()[kind]
 return <div className="stack"><h1>{t(kind)} · {items.length}</h1>{!items.length?<Empty/>:kind==='compare'?<Comparison items={items}/>:<><Grid items={items}/>{kind==='cart'&&<><Summary items={items}/>{items.every(c=>c.available)?<Link className="btn" to="/checkout">{t('checkout')}</Link>:<p className="error">{t('unavailable')}</p>}</>}</>}</div>
 }
+

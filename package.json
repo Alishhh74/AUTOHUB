@@ -9,7 +9,7 @@
     "start": "node scripts/start.mjs",
     "dev": "node scripts/start.mjs --dev",
     "serve": "node scripts/start.mjs --serve",
-    "build": "prisma generate && tsc && vite build",
+    "build": "node scripts/generate.mjs && tsc && vite build",
     "lint": "eslint .",
     "test": "node scripts/test.mjs",
     "seed": "tsx backend/prisma/seed.ts"

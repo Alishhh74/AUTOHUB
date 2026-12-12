@@ -41,6 +41,7 @@ app.use('/uploads', express.static(uploadDir, { fallthrough: false }))
 app.use(express.static('dist'))
 app.get('/{*path}', (_, res) => res.sendFile(resolve('dist/index.html')))
 const errors: ErrorRequestHandler = (e, _req, res, _next) => {
+  if(res.headersSent)return _next(e)
   let [status, error] = [500, 'serverError']
   if (e instanceof ZodError) [status, error] = [400, 'invalid']
   else if (e instanceof MulterError) [status, error] = [400, 'imageError']
@@ -54,3 +55,4 @@ const errors: ErrorRequestHandler = (e, _req, res, _next) => {
   res.status(status).json({ error })
 }
 app.use(errors)
+

@@ -45,7 +45,7 @@ const save=(l:string,h:string)=>{language(l);appearance(h);if(user)api('/profile
 function list(k:Bucket):List{
 const items=(user?owned:guest)[k]
 return {items,async toggle(c){
-const has=items.some(x=>x.id===c.id)
+const items=(user?owned:guestRef.current)[k];const has=items.some(x=>x.id===c.id)
 if(!has&&items.length>=(k==='compare'?3:50))return notify('full')
 try{
 if(user){await api('/'+k+(has?'/'+c.id:''),has?'DELETE':'POST',{vehicleId:c.id});await refresh()}
@@ -57,3 +57,4 @@ notify(has?'removed':'added')
 if(!ready)return <div className="center" role="status">{error?<button onClick={()=>location.reload()}>{t('serverError')} · {t('retry')}</button>:t('loading')+'…'}</div>
 return <LanguageContext.Provider value={{lang,t,setLang:l=>save(l,theme)}}><ThemeContext.Provider value={{theme,setTheme:h=>save(lang,h)}}><AuthContext.Provider value={{user,setUser,notify,refresh}}><FavoritesContext.Provider value={list('favorites')}><CartContext.Provider value={list('cart')}><CompareContext.Provider value={list('compare')}>{children}<AnimatePresence>{msg&&<motion.div role="status" className="toast" key={msg} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0}}>{t(msg)}</motion.div>}</AnimatePresence></CompareContext.Provider></CartContext.Provider></FavoritesContext.Provider></AuthContext.Provider></ThemeContext.Provider></LanguageContext.Provider>
 }
+
