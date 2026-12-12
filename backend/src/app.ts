@@ -58,7 +58,7 @@ app.use(
 )
 const clientRoot = process.env.DIST_DIR || 'dist'
 app.use(express.static(clientRoot))
-app.get('/{*path}', (_, res) => res.sendFile(resolve(clientRoot, 'index.html')))
+app.get('/{*path}', (_, res) => res.sendFile('index.html', { root: resolve(clientRoot) }))
 const errors: ErrorRequestHandler = (e, _req, res, _next) => {
   if (res.headersSent) return _next(e)
   let [status, error] = [500, 'serverError']
@@ -74,3 +74,4 @@ const errors: ErrorRequestHandler = (e, _req, res, _next) => {
   res.status(status).json({ error })
 }
 app.use(errors)
+

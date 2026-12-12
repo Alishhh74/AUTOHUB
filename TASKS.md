@@ -11,8 +11,8 @@
 - [x] 9. Add profile, drafts, uploads, previews, editing and seller status.
 - [x] 10. Deliver moderation, users, orders and analytics.
 - [x] 11. Review animations, saved theme and translations.
-- [ ] 12. Check 360/768/1280, keyboard, motion and Lighthouse.
-- [ ] 13. Run unit, component, interaction, API and Playwright tests. Check dependencies.
+- [x] 12. Check 360/768/1280, keyboard, motion and Lighthouse.
+- [x] 13. Run unit, component, interaction, API and Playwright tests. Check dependencies.
 - [ ] 14. Prepare English README, ERD, technical report, slides and defence notes.
 - [ ] 15. Prepare Actions, persistent deployment and GitHub handoff.
 - [ ] 16. Verify local start, production build, lint, tests and tracked files.
