@@ -1,0 +1,12 @@
+.git
+.env*
+**/*.db*
+**/uploads
+node_modules
+dist
+.local
+test-results
+playwright-report
+docs
+.vscode
+*.log
