@@ -1,4 +1,4 @@
-const rows=`home|Главная|Home|Басты бет
+const rows = `home|Главная|Home|Басты бет
 cars|Каталог|Catalogue|Каталог
 sell|Продать авто|Sell a car|Көлік сату
 edit|Редактировать|Edit|Өңдеу
@@ -193,5 +193,11 @@ hide|Скрыть|Hide|Жасыру
 show|Показать|Show|Көрсету
 auto|Автомобиль|Vehicle|Көлік
 newListing|Добавить объявление|Create listing|Хабарландыру қосу`
-const labels=new Map(rows.split('\n').map(line=>{const [key,...values]=line.split('|');return [key,values]}))
-export const translate=(lang:string)=>(key:string)=>labels.get(key)?.[['ru','en','kk'].indexOf(lang)]??key
+const labels = new Map(
+  rows.split('\n').map((line) => {
+    const [key, ...values] = line.split('|')
+    return [key, values]
+  }),
+)
+export const translate = (lang: string) => (key: string) =>
+  labels.get(key)?.[['ru', 'en', 'kk'].indexOf(lang)] ?? key

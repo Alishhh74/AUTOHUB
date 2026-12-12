@@ -37,11 +37,30 @@ app.use('/api/admin', loginRequired, admin)
 app.use('/api', catalogue, shop, management, (_, res) => {
   res.status(404).json({ error: 'missing' })
 })
-app.use('/uploads', express.static(uploadDir, { fallthrough: false }))
-app.use(express.static('dist'))
-app.get('/{*path}', (_, res) => res.sendFile(resolve('dist/index.html')))
+app.use(
+  '/uploads',
+  auth,
+  async (req, res, next) => {
+    if (!/^\/[a-f0-9-]+\.webp$/.test(req.path)) return res.status(404).end()
+    const url = '/uploads' + req.path
+    const user = res.locals.user
+    if (user?.role !== 'ADMIN') {
+      const publicPhoto = await db.vehicleImage.findFirst({
+        where: { url, vehicle: { listing: { status: { in: ['PUBLISHED', 'SOLD'] } } } },
+      })
+      if (!publicPhoto && (!user || !(await db.upload.findFirst({ where: { url, userId: user.id } }))))
+        return res.status(404).end()
+    }
+    res.set('Cache-Control', 'private, no-store')
+    next()
+  },
+  express.static(uploadDir, { fallthrough: false }),
+)
+const clientRoot = process.env.DIST_DIR || 'dist'
+app.use(express.static(clientRoot))
+app.get('/{*path}', (_, res) => res.sendFile(resolve(clientRoot, 'index.html')))
 const errors: ErrorRequestHandler = (e, _req, res, _next) => {
-  if(res.headersSent)return _next(e)
+  if (res.headersSent) return _next(e)
   let [status, error] = [500, 'serverError']
   if (e instanceof ZodError) [status, error] = [400, 'invalid']
   else if (e instanceof MulterError) [status, error] = [400, 'imageError']
@@ -55,4 +74,3 @@ const errors: ErrorRequestHandler = (e, _req, res, _next) => {
   res.status(status).json({ error })
 }
 app.use(errors)
-

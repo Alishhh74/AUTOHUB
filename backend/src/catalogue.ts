@@ -41,15 +41,13 @@ export function filters(raw: Record<string, unknown>): Prisma.VehicleWhereInput 
     featured: featured ? true : undefined,
     offer: offer ? true : undefined,
     ...(ids ? { id: { in: z.array(z.coerce.number().int()).parse(ids.split(',')) } } : {}),
-    AND: q
-      ?.split(/\s+/)
-      .map((word) => ({
-        OR: [
-          { brand: { contains: word } },
-          { model: { contains: word } },
-          { city: { contains: word.charAt(0).toUpperCase() + word.slice(1).toLowerCase() } },
-        ],
-      })),
+    AND: q?.split(/\s+/).map((word) => ({
+      OR: [
+        { brand: { contains: word } },
+        { model: { contains: word } },
+        { city: { contains: word.charAt(0).toUpperCase() + word.slice(1).toLowerCase() } },
+      ],
+    })),
   }
 }
 export function sorting(sort: string): Prisma.VehicleOrderByWithRelationInput[] {
