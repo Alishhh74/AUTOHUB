@@ -9,7 +9,7 @@
 - [x] 7. Build gallery, enquiries and three-way comparison.
 - [x] 8. Merge guest lists, validate checkout, reserve atomically and support cancellation.
 - [x] 9. Add profile, drafts, uploads, previews, editing and seller status.
-- [ ] 10. Deliver moderation, users, orders and analytics.
+- [x] 10. Deliver moderation, users, orders and analytics.
 - [ ] 11. Review animations, saved theme and translations.
 - [ ] 12. Check 360/768/1280, keyboard, motion and Lighthouse.
 - [ ] 13. Run unit, component, interaction, API and Playwright tests. Check dependencies.
