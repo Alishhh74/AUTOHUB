@@ -106,6 +106,7 @@ export default function Catalogue() {
                       <button
                         className={'icon ' + (d.page === i + 1 ? 'selected' : '')}
                         key={i}
+                        aria-current={d.page === i + 1 ? 'page' : undefined}
                         onClick={() => change({ page: String(i + 1) })}
                       >
                         {i + 1}
