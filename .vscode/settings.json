@@ -1,0 +1,14 @@
+{
+  "files.exclude": {
+    "**/.local": true,
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/test-results": true,
+    "**/*.db*": true
+  },
+  "search.exclude": {
+    "**/.local/**": true,
+    "**/dist/**": true,
+    "**/test-results/**": true
+  }
+}

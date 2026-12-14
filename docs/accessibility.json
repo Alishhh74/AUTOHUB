@@ -1,0 +1,393 @@
+{
+  "lighthouseVersion": "13.8.0",
+  "fetchTime": "2026-12-12T18:15:44.402Z",
+  "finalDisplayedUrl": "http://127.0.0.1:4173/",
+  "score": 1,
+  "checks": [
+    {
+      "id": "accesskeys",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-allowed-attr",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "aria-command-name",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-conditional-attr",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "aria-deprecated-role",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-dialog-name",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-hidden-body",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "aria-hidden-focus",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "aria-input-field-name",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-meter-name",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-progressbar-name",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-prohibited-attr",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "aria-required-attr",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-required-children",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-required-parent",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-roles",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-text",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-toggle-field-name",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-tooltip-name",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-treeitem-name",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-valid-attr-value",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "aria-valid-attr",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "button-name",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "bypass",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "color-contrast",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "definition-list",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "dlitem",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "document-title",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "duplicate-id-aria",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "form-field-multiple-labels",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "frame-title",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "frame-title-unique",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "heading-order",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "html-has-lang",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "html-lang-valid",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "html-xml-lang-mismatch",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "image-alt",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "input-button-name",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "input-image-alt",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "label",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "link-in-text-block",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "link-name",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "list",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "listitem",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "meta-refresh",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "meta-viewport",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "object-alt",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "select-name",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "skip-link",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "tabindex",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "target-size",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "td-headers-attr",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "th-has-data-cells",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "valid-lang",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "video-caption",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "landmark-one-main",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "autocomplete-valid",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "presentation-role-conflict",
+      "score": 1,
+      "display": "binary"
+    },
+    {
+      "id": "svg-img-alt",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "focusable-controls",
+      "score": null,
+      "display": "manual"
+    },
+    {
+      "id": "interactive-element-affordance",
+      "score": null,
+      "display": "manual"
+    },
+    {
+      "id": "logical-tab-order",
+      "score": null,
+      "display": "manual"
+    },
+    {
+      "id": "visual-order-follows-dom",
+      "score": null,
+      "display": "manual"
+    },
+    {
+      "id": "focus-traps",
+      "score": null,
+      "display": "manual"
+    },
+    {
+      "id": "managed-focus",
+      "score": null,
+      "display": "manual"
+    },
+    {
+      "id": "use-landmarks",
+      "score": null,
+      "display": "manual"
+    },
+    {
+      "id": "offscreen-content-hidden",
+      "score": null,
+      "display": "manual"
+    },
+    {
+      "id": "custom-controls-labels",
+      "score": null,
+      "display": "manual"
+    },
+    {
+      "id": "custom-controls-roles",
+      "score": null,
+      "display": "manual"
+    },
+    {
+      "id": "table-duplicate-name",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "empty-heading",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "aria-allowed-role",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "image-redundant-alt",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "identical-links-same-purpose",
+      "score": 1,
+      "display": "informative"
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "table-fake-caption",
+      "score": null,
+      "display": "notApplicable"
+    },
+    {
+      "id": "td-has-header",
+      "score": null,
+      "display": "notApplicable"
+    }
+  ]
+}

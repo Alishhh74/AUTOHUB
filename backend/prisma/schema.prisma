@@ -1,0 +1,222 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum State {
+  DRAFT
+  PENDING
+  PUBLISHED
+  REJECTED
+  SOLD
+}
+
+enum Stage {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id          Int              @id @default(autoincrement())
+  name        String
+  email       String           @unique
+  phone       String
+  hash        String
+  role        Role             @default(USER)
+  active      Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  sessions    Session[]
+  listings    Listing[]
+  orders      Order[]
+  favorites   Favourite[]
+  cart        CartItem[]
+  compare     Comparison[]
+  preferences UserPreferences?
+  uploads     Upload[]
+}
+
+model UserPreferences {
+  userId    Int      @id
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lang      String   @default("ru")
+  theme     String   @default("light")
+  updatedAt DateTime @updatedAt
+}
+
+model Session {
+  id        String   @id
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expires   DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expires])
+  @@index([userId])
+}
+
+model Vehicle {
+  id           Int                @id @default(autoincrement())
+  brand        String
+  model        String
+  year         Int
+  price        Int
+  mileage      Int
+  engine       Float
+  power        Int
+  fuel         String
+  transmission String
+  body         String
+  drive        String
+  exterior     String
+  interior     String
+  city         String
+  description  String
+  equipment    String
+  condition    String
+  available    Boolean            @default(true)
+  views        Int                @default(0)
+  featured     Boolean            @default(false)
+  offer        Boolean            @default(false)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  listing      Listing?
+  images       VehicleImage[]
+  favorites    Favourite[]
+  cart         CartItem[]
+  compare      Comparison[]
+  items        OrderItem[]
+  requests     TestDriveRequest[]
+
+  @@index([brand, model])
+  @@index([price])
+}
+
+model VehicleImage {
+  id        Int     @id @default(autoincrement())
+  vehicleId Int
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  url       String
+
+  @@index([vehicleId])
+}
+
+model Upload {
+  url       String   @id
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Listing {
+  vehicleId Int      @id
+  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  ownerId   Int
+  owner     User     @relation(fields: [ownerId], references: [id])
+  status    State    @default(DRAFT)
+  contact   String
+  reason    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId, status])
+  @@index([status])
+}
+
+model Favourite {
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicleId Int
+  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, vehicleId])
+}
+
+model CartItem {
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicleId Int
+  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, vehicleId])
+}
+
+model Comparison {
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicleId Int
+  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, vehicleId])
+}
+
+model Order {
+  id        String      @id @default(cuid())
+  userId    Int
+  user      User        @relation(fields: [userId], references: [id])
+  name      String
+  phone     String
+  email     String
+  city      String
+  billing   String
+  method    String
+  status    Stage       @default(PENDING)
+  total     BigInt
+  items     OrderItem[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([userId, createdAt])
+}
+
+model OrderItem {
+  id        Int      @id @default(autoincrement())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id])
+  vehicleId Int?
+  vehicle   Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  title     String
+  price     Int
+  snapshot  String
+
+  @@unique([orderId, vehicleId])
+}
+
+model Feedback {
+  id        Int      @id @default(autoincrement())
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model TestDriveRequest {
+  id        Int      @id @default(autoincrement())
+  vehicleId Int?
+  vehicle   Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  phone     String
+  createdAt DateTime @default(now())
+}
+
+model NewsletterSubscription {
+  email     String   @id
+  createdAt DateTime @default(now())
+}
+
+model Seed {
+  key       String   @id
+  createdAt DateTime @default(now())
+}
